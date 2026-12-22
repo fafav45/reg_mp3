@@ -1,0 +1,3418 @@
+﻿{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "CND Rest API",
+        "version": "6.0"
+    },
+    "servers": [
+        {
+            "url": "http://ins-2023.aml.fr/api/v6",
+            "description": "REST APIs CND"
+        },
+        {
+            "url": "https://ins-demo.cnd.info/api/v6",
+            "description": "Site Demo"
+        }
+    ],
+    "paths": {
+        "/contacts": {
+            "get": {
+                "tags": [
+                    "Contacts"
+                ],
+                "summary": "Returns a list of contacts",
+                "operationId": "contact_get_all",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Contacts"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/dashboard": {
+            "get": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "summary": "get contest main indicators",
+                "operationId": "dashboard_get_all",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Dashboard"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/Download/{id}": {
+            "get": {
+                "tags": [
+                    "Download"
+                ],
+                "summary": "Downloads a file identified by its Id",
+                "operationId": "download",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "file id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "scalar": "bearer"
+                    }
+                ]
+            }
+        },
+        "/duets": {
+            "get": {
+                "tags": [
+                    "Entries"
+                ],
+                "summary": "Returns a list of duet entries",
+                "description": "Optional: ?teacherid={id}, ?studentid={id}, ?opt=musicValidated, ?opt=music, ?opt=sumOnly, ?opt=java, ?opt=followUp",
+                "operationId": "duets_get_all",
+                "parameters": [
+                    {
+                        "name": "teacherid",
+                        "in": "query",
+                        "description": "id teacher",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "studentid",
+                        "in": "query",
+                        "description": "id student",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "opt",
+                        "in": "query",
+                        "description": "option",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "followUp",
+                                "java",
+                                "music",
+                                "musicValidated",
+                                "sumOnly",
+                                "national"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Entries"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/duets/{id}": {
+            "get": {
+                "tags": [
+                    "Entries"
+                ],
+                "summary": "Returns a duet entry identified by its id",
+                "operationId": "duets_get_findById",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "entry id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Entries"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Entries"
+                ],
+                "summary": "Not yet implemented",
+                "operationId": "duets_delete",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "duet id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "delete entry reponse",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/duets/{id}/{type}/{value}": {
+            "put": {
+                "tags": [
+                    "Entries"
+                ],
+                "summary": "Updates a duet entry identified by its Id, with the type and new value",
+                "operationId": "duets_put",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "duet id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "operation type",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "valMp3"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "value",
+                        "in": "path",
+                        "description": "operation value",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "description": "Not Modified",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/entries": {
+            "get": {
+                "tags": [
+                    "Entries"
+                ],
+                "summary": "Returns a list of entries",
+                "description": "Optional: ?teacherid={id}, ?studentid={id}, ?opt=musicValidated, ?opt=music, ?opt=sumOnly, ?opt=java, ?opt=followUp, ?opt=csv",
+                "operationId": "entries_get_all",
+                "parameters": [
+                    {
+                        "name": "teacherid",
+                        "in": "query",
+                        "description": "id teacher",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "studentid",
+                        "in": "query",
+                        "description": "id student",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "opt",
+                        "in": "query",
+                        "description": "option",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "followUp",
+                                "java",
+                                "music",
+                                "musicValidated",
+                                "sumOnly",
+                                "national",
+                                "csv"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Entries"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/entries/{id}": {
+            "get": {
+                "tags": [
+                    "UNUSABLE"
+                ],
+                "summary": "Returns an entry identified by its id, unusable. Please use nature instead",
+                "operationId": "entries_get_findById",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "entry id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Entries"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "UNUSABLE"
+                ],
+                "summary": "UNUSABLE",
+                "operationId": "entries_delete",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "entry id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "delete entry reponse",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/entries/{id}/{nature}": {
+            "get": {
+                "tags": [
+                    "Entries"
+                ],
+                "summary": "entry identified by its Id and nature",
+                "operationId": "entries_get_findByIdAndType",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of entry",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "nature",
+                        "in": "path",
+                        "description": "nature of entry",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "individual",
+                                "duet",
+                                "group"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Entries"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/entries/{id}/{type}/{value}": {
+            "put": {
+                "tags": [
+                    "UNUSABLE"
+                ],
+                "summary": "UNUSABLE",
+                "operationId": "entries_put",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "entry id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "operation type",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "valMp3"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "value",
+                        "in": "path",
+                        "description": "operation value",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "description": "Not Modified",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/files": {
+            "get": {
+                "tags": [
+                    "Files"
+                ],
+                "summary": "Returns a list of availables files (certificates, IDs, photoIds, musics)",
+                "operationId": "file_get_all",
+                "parameters": [
+                    {
+                        "name": "opt",
+                        "in": "query",
+                        "description": "option",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "musicsCountOnly",
+                                "certificatesCountOnly",
+                                "IDsCountOnly",
+                                "IDPhotosCountOnly",
+                                "mp3Only"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Files"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/files/{id}": {
+            "get": {
+                "tags": [
+                    "Files"
+                ],
+                "summary": "Returns a file identified by its id",
+                "operationId": "file_get_one",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "file id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "opt",
+                        "in": "query",
+                        "description": "option",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "MD5"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Files"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Files"
+                ],
+                "summary": "deletes a file identified by its id",
+                "operationId": "file_delete_by_fileid",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/files/{id}/{type}": {
+            "delete": {
+                "tags": [
+                    "Files"
+                ],
+                "summary": "deletes a file identified by its id and type",
+                "operationId": "file_delete_one",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "student_id or teacher_id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "file type",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "studentPhotoID",
+                                "teacherPhotoID"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/followUpToolVersion": {
+            "get": {
+                "tags": [
+                    "FollowUpTool"
+                ],
+                "summary": "Returns the last published version of followup tool",
+                "operationId": "followuptool_get",
+                "responses": {
+                    "200": {
+                        "description": "Version",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "description": "version",
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/FollowUpTool"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/groups": {
+            "get": {
+                "tags": [
+                    "Entries"
+                ],
+                "summary": "Returns a list of group entries",
+                "description": "Optional: ?teacherid={id}, ?studentid={id}, ?opt=musicValidated, ?opt=music, ?opt=sumOnly, ?opt=java, ?opt=followUp",
+                "operationId": "groups_get_all",
+                "parameters": [
+                    {
+                        "name": "teacherid",
+                        "in": "query",
+                        "description": "id teacher",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "studentid",
+                        "in": "query",
+                        "description": "id student",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "opt",
+                        "in": "query",
+                        "description": "option",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "followUp",
+                                "java",
+                                "music",
+                                "musicValidated",
+                                "sumOnly",
+                                "national"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Entries"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/groups/{id}": {
+            "get": {
+                "tags": [
+                    "Entries"
+                ],
+                "summary": "Returns an group entry identified by its id",
+                "operationId": "groups_get_findById",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "entry id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Entries"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Entries"
+                ],
+                "summary": "Not yet implemented",
+                "operationId": "groups_delete",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "group id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "delete entry reponse",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/groups/{id}/{type}/{value}": {
+            "put": {
+                "tags": [
+                    "Entries"
+                ],
+                "summary": "Updates a group entry identified by its Id, with the type and new value",
+                "operationId": "groups_put",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "group id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "operation type",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "valMp3"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "value",
+                        "in": "path",
+                        "description": "operation value",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "description": "Not Modified",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/individuals": {
+            "get": {
+                "tags": [
+                    "Entries"
+                ],
+                "summary": "Returns a list of individual entries",
+                "description": "Optional: ?teacherid={id}, ?studentid={id}, ?opt=musicValidated, ?opt=music, ?opt=sumOnly, ?opt=java, ?opt=followUp",
+                "operationId": "individuals_get_all",
+                "parameters": [
+                    {
+                        "name": "teacherid",
+                        "in": "query",
+                        "description": "id teacher",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "studentid",
+                        "in": "query",
+                        "description": "id student",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "opt",
+                        "in": "query",
+                        "description": "option",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "followUp",
+                                "java",
+                                "music",
+                                "musicValidated",
+                                "sumOnly",
+                                "national"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Entries"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/individuals/{id}": {
+            "get": {
+                "tags": [
+                    "Entries"
+                ],
+                "summary": "Returns an individual entry identified by its id",
+                "operationId": "individuals_get_findById",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "entry id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Entries"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Entries"
+                ],
+                "summary": "Not yet implemented",
+                "operationId": "individuals_delete",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "individual id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "delete entry reponse",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/individuals/{id}/{type}/{value}": {
+            "put": {
+                "tags": [
+                    "Entries"
+                ],
+                "summary": "Updates a individual entry identified by its Id, with the type and new value",
+                "operationId": "individuals_put",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "duet id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "operation type",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "valMp3"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "value",
+                        "in": "path",
+                        "description": "operation value",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "description": "Not Modified",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/login": {
+            "post": {
+                "tags": [
+                    "Login"
+                ],
+                "operationId": "login",
+                "responses": {
+                    "200": {
+                        "description": "Login Success"
+                    },
+                    "401": {
+                        "description": "You are not authorized"
+                    },
+                    "default": {
+                        "description": "Unexpected error"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            }
+        },
+        "/params": {
+            "get": {
+                "tags": [
+                    "Param"
+                ],
+                "summary": "Returns a list of the contest parameters",
+                "operationId": "param_get_all",
+                "responses": {
+                    "200": {
+                        "description": "all params",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "description": "all parameters",
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Param"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/params/0/{type}": {
+            "get": {
+                "tags": [
+                    "Param"
+                ],
+                "summary": "Returns a contest parameter identified by its name",
+                "operationId": "param_get",
+                "parameters": [
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "param name",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "parameter",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "description": "one parameters",
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Param"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/refresh": {
+            "post": {
+                "tags": [
+                    "Refresh"
+                ],
+                "summary": "Refreshes the token before it expires",
+                "operationId": "refresh",
+                "responses": {
+                    "200": {
+                        "description": "refresh Success"
+                    },
+                    "401": {
+                        "description": "refresh failed"
+                    },
+                    "default": {
+                        "description": "Unexpected error"
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/schools": {
+            "get": {
+                "tags": [
+                    "Schools"
+                ],
+                "summary": "Returns a list of schools",
+                "operationId": "school_get_all",
+                "parameters": [
+                    {
+                        "name": "opt",
+                        "in": "query",
+                        "description": "options",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "usedOnly",
+                                "followUp",
+                                "full"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Schools"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/schools/{id}": {
+            "get": {
+                "tags": [
+                    "Schools"
+                ],
+                "operationId": "school_get_byId",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "get by Id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Schools"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/students": {
+            "get": {
+                "tags": [
+                    "Students"
+                ],
+                "summary": "Returns a list of students",
+                "operationId": "student_get_all",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "in": "query",
+                        "description": "date calcul age CND",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "opt",
+                        "in": "query",
+                        "description": "option",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "birthdayValidated",
+                                "photoValidated",
+                                "member",
+                                "boardMember",
+                                "usedOnly",
+                                "followUp",
+                                "allFollowUp",
+                                "boardMemberFollowUp",
+                                "duplicates",
+                                "csv"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Students"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/students/{id}": {
+            "get": {
+                "tags": [
+                    "Students"
+                ],
+                "summary": "Returns a student identified by its Id",
+                "operationId": "students_get_findById",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "student id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "opt",
+                        "in": "query",
+                        "description": "option",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "startDate"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Students"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Students"
+                ],
+                "operationId": "students_delete",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "student id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "scalar": "bearer"
+                    }
+                ]
+            }
+        },
+        "/students/{id}/{type}/{value}": {
+            "put": {
+                "tags": [
+                    "Students"
+                ],
+                "summary": "Updates a student identified by its Id, with the type and its new value",
+                "operationId": "students_put",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "student id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "operation type",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "valCni",
+                                "valPhoto",
+                                "valCard",
+                                "valMinor",
+                                "valMajor",
+                                "cndPaid",
+                                "indPaid",
+                                "duoPaid",
+                                "grpPaid",
+                                "comment"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "value",
+                        "in": "path",
+                        "description": "operation value",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "description": "Not Modified",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/teachers": {
+            "get": {
+                "tags": [
+                    "Teachers"
+                ],
+                "summary": "Returns a list of danse teachers",
+                "operationId": "teacher_get_all",
+                "parameters": [
+                    {
+                        "name": "opt",
+                        "in": "query",
+                        "description": "option",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "followUp",
+                                "duplicates",
+                                "usedOnly"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Teachers"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/teachers/{id}": {
+            "get": {
+                "tags": [
+                    "Teachers"
+                ],
+                "summary": "Returns a danse teacher identified by its Id",
+                "operationId": "teacher_get_byId",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "teacher id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Teachers"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Teachers"
+                ],
+                "summary": "Removes a danse teacher identified by its Id",
+                "operationId": "teachers_delete",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "teacher id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        },
+        "/teachers/{id}/{type}/{value}": {
+            "put": {
+                "tags": [
+                    "Teachers"
+                ],
+                "summary": "Updates a danse teacher identified by its Id, with the type and its new value",
+                "operationId": "teachers_put",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "teacher id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "operation type",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "cnd",
+                                "cni",
+                                "photo",
+                                "card",
+                                "cndPaid",
+                                "comment"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "value",
+                        "in": "path",
+                        "description": "operation value",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "description": "Not Modified",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Unexpected error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Dashboard": {
+                "title": "Dashboard",
+                "description": "Dashboard Model",
+                "properties": {
+                    "nb_candidates": {
+                        "type": "integer"
+                    },
+                    "nb_teachers": {
+                        "description": "number of teachers",
+                        "type": "integer"
+                    },
+                    "nb_individuals": {
+                        "description": "number of individuals",
+                        "type": "integer"
+                    },
+                    "nb_duets": {
+                        "description": "number of duets",
+                        "type": "integer"
+                    },
+                    "nb_groups": {
+                        "description": "number of groups",
+                        "type": "integer"
+                    },
+                    "nb_total_groups": {
+                        "description": "total number of candidates in groups",
+                        "type": "integer"
+                    },
+                    "nb_schools": {
+                        "description": "number of used schools without free candidates",
+                        "type": "integer"
+                    },
+                    "countNbCandidateMembership": {
+                        "description": "number of candidates membership",
+                        "type": "integer"
+                    },
+                    "countNbTeacherMembership": {
+                        "description": "number of teachers membership",
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "Download": {
+                "title": "Download",
+                "description": "Download Model"
+            },
+            "FollowUpTool": {
+                "title": "FollowUpTool",
+                "description": "FollowUpTool Model",
+                "properties": {
+                    "majorVersion": {
+                        "description": "Major Version",
+                        "type": "integer"
+                    },
+                    "minorVersion": {
+                        "description": "Minor Version",
+                        "type": "integer"
+                    },
+                    "version": {
+                        "description": "Version",
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "Login": {
+                "title": "Login",
+                "description": "Login Model"
+            },
+            "Param": {
+                "title": "Param",
+                "description": "Parameters Model",
+                "properties": {
+                    "param": {
+                        "type": "string"
+                    },
+                    "valeur": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "Refresh": {
+                "title": "Refresh",
+                "description": "Refresh Model"
+            },
+            "Error": {
+                "title": "Error",
+                "properties": {
+                    "Error": {
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "type": {
+                                    "type": "string"
+                                },
+                                "description": {
+                                    "type": "string"
+                                }
+                            },
+                            "type": "object"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "Common": {
+                "title": "Common",
+                "properties": {
+                    "Common": {
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "method": {
+                                    "type": "string"
+                                },
+                                "id": {
+                                    "type": "integer"
+                                },
+                                "value": {
+                                    "type": "string"
+                                },
+                                "count": {
+                                    "type": "integer"
+                                },
+                                "type": {
+                                    "type": "integer"
+                                }
+                            },
+                            "type": "object"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "Header": {
+                "title": "Header",
+                "properties": {
+                    "objectType": {
+                        "type": "string"
+                    },
+                    "statusCode": {
+                        "type": "integer"
+                    },
+                    "statusMessage": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "Response": {
+                "title": "Response",
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/Header"
+                    },
+                    {
+                        "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                        "$ref": "#/components/schemas/Common"
+                    }
+                ]
+            },
+            "Contacts": {
+                "title": "Contacts",
+                "description": "Contact Model",
+                "properties": {
+                    "id_ecole": {
+                        "type": "integer"
+                    },
+                    "lastName": {
+                        "type": "string"
+                    },
+                    "firstName": {
+                        "type": "string"
+                    },
+                    "phoneNumber": {
+                        "type": "string"
+                    },
+                    "teacherEmail": {
+                        "type": "string"
+                    },
+                    "schoolName": {
+                        "type": "string"
+                    },
+                    "schoolEmail": {
+                        "type": "string"
+                    },
+                    "city": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "Entries": {
+                "title": "Entries",
+                "description": "Entries Model",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "class_id": {
+                        "type": "integer"
+                    },
+                    "style_id": {
+                        "type": "integer"
+                    },
+                    "categorie_id": {
+                        "type": "integer"
+                    },
+                    "track": {
+                        "type": "integer"
+                    },
+                    "duration": {
+                        "type": "string"
+                    },
+                    "placement": {
+                        "type": "string"
+                    },
+                    "school_id": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "song": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "author": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "teacher_id": {
+                        "type": "integer"
+                    },
+                    "isNational": {
+                        "description": "0:false, 1:true",
+                        "type": "integer"
+                    },
+                    "receivedMP3": {
+                        "description": "0:false, 1:true",
+                        "type": "integer"
+                    },
+                    "styleName": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "divisionName": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "categoryName": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "teacherLastName": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "teacherFirstName": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "isStyleActive": {
+                        "description": "style is active",
+                        "type": "integer"
+                    },
+                    "type_id": {
+                        "type": "integer",
+                        "example": "2"
+                    },
+                    "entryType": {
+                        "type": "String",
+                        "example": "individual"
+                    },
+                    "editDate": {
+                        "type": "String"
+                    },
+                    "validatedMP3": {
+                        "description": "0=false, 1=true",
+                        "type": "integer",
+                        "example": "0"
+                    },
+                    "comment": {
+                        "type": "String",
+                        "nullable": true
+                    },
+                    "nbCandidates": {
+                        "description": "between 1 and 12",
+                        "type": "integer"
+                    },
+                    "schoolName": {
+                        "type": "String"
+                    },
+                    "mp3Name": {
+                        "description": "only used for followUp tool",
+                        "type": "String",
+                        "example": "GRP11.MP3",
+                        "nullable": true
+                    },
+                    "mp3_id": {
+                        "description": "only used for followUp tool",
+                        "type": "integer",
+                        "example": "3",
+                        "nullable": true
+                    },
+                    "mp3Date": {
+                        "description": "upload date, only used for followUp tool",
+                        "type": "String",
+                        "example": "2021-12-02",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "Files": {
+                "title": "Files",
+                "description": "File Model",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "school_id": {
+                        "type": "integer"
+                    },
+                    "candidat_id": {
+                        "description": "0 if not concerned",
+                        "type": "integer"
+                    },
+                    "teacher_id": {
+                        "description": "0 if not concerned",
+                        "type": "integer"
+                    },
+                    "entry_id": {
+                        "description": "0 if not concerned",
+                        "type": "integer"
+                    },
+                    "uniq_id": {
+                        "type": "string",
+                        "example": "MAJ_S1133_6157814ce7253.PDF"
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "ATMAJ_BAUR_Pauline.PDF"
+                    },
+                    "type": {
+                        "type": "string",
+                        "example": "application/pdf"
+                    },
+                    "date": {
+                        "type": "string",
+                        "example": "2021-10-01"
+                    },
+                    "docType": {
+                        "type": "integer",
+                        "example": "4"
+                    },
+                    "md5": {
+                        "type": "string",
+                        "example": "fc004876847f39950981460883cf4d3e"
+                    },
+                    "comment": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "Musics": {
+                "title": "Musics",
+                "description": "Musics Model",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "title": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "song": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "duration": {
+                        "type": "string"
+                    },
+                    "schoolName": {
+                        "type": "String"
+                    },
+                    "teacherLastName": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "validatedMP3": {
+                        "description": "0=false, 1=true",
+                        "type": "integer",
+                        "example": "0"
+                    },
+                    "styleName": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "categoryName": {
+                        "type": "string",
+                        "example": "Balet",
+                        "nullable": true
+                    },
+                    "comment": {
+                        "type": "String",
+                        "example": "Preparatory",
+                        "nullable": true
+                    },
+                    "mp3Name": {
+                        "description": "only used for followUp tool",
+                        "type": "String",
+                        "example": "GRP11.MP3",
+                        "nullable": true
+                    },
+                    "mp3_id": {
+                        "description": "only used for followUp tool",
+                        "type": "integer",
+                        "example": "3",
+                        "nullable": true
+                    },
+                    "mp3Date": {
+                        "description": "upload date, only used for followUp tool",
+                        "type": "String",
+                        "example": "2021-12-02",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "Schools": {
+                "title": "Schools",
+                "description": "School Model",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "integer"
+                    },
+                    "address": {
+                        "type": "string"
+                    },
+                    "additionalAddress": {
+                        "type": "string"
+                    },
+                    "city": {
+                        "type": "string"
+                    },
+                    "postalCode": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "readonly": {
+                        "type": "integer"
+                    },
+                    "validationDate": {
+                        "type": "integer"
+                    },
+                    "lastConnectionDate": {
+                        "type": "string"
+                    },
+                    "userName": {
+                        "type": "string"
+                    },
+                    "count": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "Students": {
+                "title": "Students",
+                "description": "Student Model",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "lastName": {
+                        "type": "string"
+                    },
+                    "firstName": {
+                        "type": "string"
+                    },
+                    "birthday": {
+                        "description": "ISO format",
+                        "type": "string",
+                        "example": "1989-08-11"
+                    },
+                    "age": {
+                        "type": "integer"
+                    },
+                    "address": {
+                        "type": "string"
+                    },
+                    "additionalAddress": {
+                        "type": "string"
+                    },
+                    "city": {
+                        "type": "string"
+                    },
+                    "postalCode": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "phoneNumber1": {
+                        "type": "string"
+                    },
+                    "phoneNumber2": {
+                        "type": "string"
+                    },
+                    "genre": {
+                        "description": "F:Female, M:Male",
+                        "type": "string"
+                    },
+                    "valid": {
+                        "description": "CNI validated",
+                        "type": "string"
+                    },
+                    "cndPaid": {
+                        "description": "paid memberShip",
+                        "type": "number"
+                    },
+                    "indPaid": {
+                        "description": "paid individual",
+                        "type": "number"
+                    },
+                    "duoPaid": {
+                        "description": "paid duet",
+                        "type": "number"
+                    },
+                    "grpPaid": {
+                        "description": "paid group",
+                        "type": "number"
+                    },
+                    "cndMember": {
+                        "description": "memberShip, 1=true, 0=false",
+                        "type": "integer"
+                    },
+                    "digitalPrint": {
+                        "type": "string"
+                    },
+                    "school_id": {
+                        "type": "integer"
+                    },
+                    "validatedPhoto": {
+                        "type": "integer"
+                    },
+                    "schoolName": {
+                        "type": "string"
+                    },
+                    "cndBoardMember": {
+                        "description": "boardMemberShip, 1=true, 0=false",
+                        "type": "integer"
+                    },
+                    "editDate": {
+                        "type": "string",
+                        "example": "2021-11-14 20:05:19"
+                    },
+                    "minorCertificate": {
+                        "description": "validation, 1=true, 0=false",
+                        "type": "integer"
+                    },
+                    "majorCertificate": {
+                        "description": "validation, 1=true, 0=false",
+                        "type": "integer"
+                    },
+                    "sentCard": {
+                        "description": "1=true, 0=false",
+                        "type": "integer"
+                    },
+                    "comment": {
+                        "type": "string"
+                    },
+                    "nbFiles": {
+                        "description": "number of attached files",
+                        "type": "integer"
+                    },
+                    "nb_individuals": {
+                        "description": "number of individual entries",
+                        "type": "integer"
+                    },
+                    "nb_duets": {
+                        "description": "number of duet entries",
+                        "type": "integer"
+                    },
+                    "nb_groups": {
+                        "description": "number of group entries",
+                        "type": "integer"
+                    },
+                    "nb_entries": {
+                        "description": "number of entries",
+                        "type": "integer"
+                    },
+                    "schoolPostalCode": {
+                        "type": "string"
+                    },
+                    "alreadyPaid": {
+                        "description": "found in other school",
+                        "type": "integer"
+                    },
+                    "minorCertificateName": {
+                        "type": "string"
+                    },
+                    "majorCertificateName": {
+                        "type": "string"
+                    },
+                    "minorCertificate_id": {
+                        "type": "integer"
+                    },
+                    "majorCertificate_id": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "Teachers": {
+                "title": "Teachers",
+                "description": "Teacher Model",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "lastName": {
+                        "type": "string"
+                    },
+                    "firstName": {
+                        "type": "string"
+                    },
+                    "phoneNumber": {
+                        "type": "string"
+                    },
+                    "cndPaid": {
+                        "type": "number"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "school_id": {
+                        "type": "integer"
+                    },
+                    "cndMember": {
+                        "type": "integer"
+                    },
+                    "digitalPrint": {
+                        "type": "string"
+                    },
+                    "nbFiles": {
+                        "type": "integer"
+                    },
+                    "schoolName": {
+                        "type": "string"
+                    },
+                    "editDate": {
+                        "type": "string"
+                    },
+                    "sentCard": {
+                        "type": "integer"
+                    },
+                    "validatedPhoto": {
+                        "type": "integer"
+                    },
+                    "validatedBirthday": {
+                        "type": "integer"
+                    },
+                    "comment": {
+                        "type": "string"
+                    },
+                    "alreadyPaid": {
+                        "type": "integer"
+                    },
+                    "photoName": {
+                        "type": "string"
+                    },
+                    "cniName": {
+                        "type": "string"
+                    },
+                    "photo_id": {
+                        "type": "integer"
+                    },
+                    "cni_id": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "basicAuth": {
+                "type": "http",
+                "description": "1- use your username/password",
+                "scheme": "basic"
+            },
+            "bearer": {
+                "type": "apiKey",
+                "description": "2- use /login to get the JWT token, and paste it into value field",
+                "name": "access_token",
+                "in": "header",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "externalDocs": {
+        "description": "Find out more about Swagger",
+        "url": "http://swagger.io"
+    }
+}
