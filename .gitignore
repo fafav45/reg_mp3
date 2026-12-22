@@ -1,0 +1,4 @@
+.env
+.vscode
+output/
+cnd_client/__pycache__
